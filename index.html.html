@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kingsley Abba — AI Data Operations | Responsible AI | Technology Governance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FBF9F5',
+            parchment: '#F3EFE6',
+            charcoal: '#141B18',
+            slateDeep: '#1E2925',
+            royalGreen: '#0F3D2E',
+            royalGreenLight: '#185440',
+            brass: '#B8924A',
+            brassLight: '#D4B475',
+            inkMuted: '#4A5550'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            'executive': '0 18px 40px -15px rgba(15, 61, 46, 0.08)',
+            'card': '0 4px 20px -2px rgba(20, 27, 24, 0.05)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Editorial typography & refined micro-interactions */
+    body {
+      background-color: #FBF9F5;
+      color: #141B18;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .gold-hairline {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(184,146,74,0.15) 0%, rgba(184,146,74,0.65) 50%, rgba(184,146,74,0.15) 100%);
+    }
+    .pillar-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 38px -12px rgba(15, 61, 46, 0.12);
+      border-color: rgba(184, 146, 74, 0.55);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="selection:bg-royalGreen selection:text-ivory">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-charcoal text-ivory/90 text-xs py-2.5 px-4 sm:px-8 border-b border-brass/25 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="tracking-wide">Abuja, FCT, Nigeria &bull; <span class="text-brassLight font-medium">Available for Global Remote Roles</span></span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="tel:+2349132310385" class="hover:text-brassLight transition-colors">+234 913 231 0385</a>
+        <span class="text-ivory/30">|</span>
+        <button onclick="copyEmail()" class="inline-flex items-center gap-1.5 text-brassLight hover:text-white font-medium transition-colors cursor-pointer" title="Copy email address">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Kingsleyabba001@gmail.com</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-charcoal/10 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-18 py-4 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-lg bg-royalGreen text-ivory flex items-center justify-center font-editorial text-xl font-bold tracking-wider border border-brass/40 group-hover:bg-royalGreenLight transition-colors">
+          KA
+        </div>
+        <div>
+          <span class="block font-editorial text-xl font-bold tracking-tight text-charcoal leading-none">KINGSLEY ABBA</span>
+          <span class="block text-[10px] uppercase tracking-[0.18em] text-brass font-semibold mt-1">AI Governance &amp; Operations</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-inkMuted">
+        <a href="#about" class="hover:text-royalGreen transition-colors">Profile</a>
+        <a href="#case-studies" class="hover:text-royalGreen transition-colors">Portfolio Pillars</a>
+        <a href="#experience" class="hover:text-royalGreen transition-colors">Experience</a>
+        <a href="#competencies" class="hover:text-royalGreen transition-colors">Competencies</a>
+        <a href="#education" class="hover:text-royalGreen transition-colors">Credentials</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-charcoal/15 text-xs font-semibold text-charcoal hover:border-royalGreen hover:text-royalGreen transition-colors cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Save / Print</span>
+        </button>
+        <a href="#contact" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-royalGreen text-ivory text-xs font-semibold tracking-wide hover:bg-royalGreenLight transition-colors shadow-sm">
+          <span>Get in Touch</span>
+        </a>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-charcoal/15 text-charcoal" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-ivory border-t border-charcoal/10 px-6 py-4 space-y-3 text-sm font-medium text-charcoal">
+      <a href="#about" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-royalGreen">Executive Profile</a>
+      <a href="#case-studies" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-royalGreen">Portfolio Pillars</a>
+      <a href="#experience" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-royalGreen">Career Timeline</a>
+      <a href="#competencies" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-royalGreen">Skills &amp; Competencies</a>
+      <a href="#education" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-royalGreen">Education &amp; Oxford Certificate</a>
+      <button onclick="window.print()" class="w-full mt-2 py-2 rounded-lg border border-charcoal/20 text-xs font-semibold text-center">Save / Print Portfolio</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-b from-parchment/80 via-ivory to-ivory pt-14 pb-16 sm:pt-20 sm:pb-24">
+    <!-- Subtle architectural grid accent -->
+    <div class="absolute inset-0 pointer-events-none opacity-[0.035]" style="background-image: radial-gradient(#0F3D2E 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Column: Identity & Summary -->
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-royalGreen/10 border border-royalGreen/20 text-royalGreen text-xs font-semibold tracking-wider uppercase mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-brass"></span>
+            <span>Executive Portfolio &amp; Capability Dossier</span>
+          </div>
+
+          <h1 class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-bold text-charcoal tracking-tight leading-[1.05]">
+            Kingsley Abba
+          </h1>
+
+          <p class="mt-3 text-base sm:text-lg font-semibold tracking-[0.06em] uppercase text-royalGreen">
+            AI Data Operations <span class="text-brass mx-1.5">|</span> Responsible AI <span class="text-brass mx-1.5">|</span> Technology Governance
+          </p>
+
+          <div class="gold-hairline my-6 max-w-2xl"></div>
+
+          <p id="about" class="text-base sm:text-[17px] leading-relaxed text-inkMuted max-w-3xl">
+            Emerging AI and technology governance professional with practical experience in <strong class="font-semibold text-charcoal">AI data evaluation, LLM response assessment, data quality control, operational management, and customer experience</strong>. Experienced in reviewing AI-generated responses against evaluation criteria and safety guidelines, maintaining metadata accuracy, and supporting data quality in remote AI workflows. Currently pursuing a <strong class="font-semibold text-charcoal">Master of Information Technology specialising in ICT Law and Governance</strong>, following completion of a Postgraduate Diploma in Information Technology. Building knowledge in responsible AI, AI risk management, data protection, and technology policy.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="mt-8 flex flex-wrap items-center gap-3.5 no-print">
+            <a href="#case-studies" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-royalGreen text-ivory text-sm font-semibold tracking-wide hover:bg-royalGreenLight transition-all shadow-executive">
+              <span>View Case Studies</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="#experience" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-charcoal/15 text-charcoal text-sm font-semibold hover:border-royalGreen hover:text-royalGreen transition-all">
+              <span>Explore Experience</span>
+            </a>
+            <button onclick="copyEmail()" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-parchment border border-brass/35 text-charcoal text-sm font-semibold hover:bg-brass/15 transition-all cursor-pointer">
+              <svg class="w-4 h-4 text-brass" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy Email</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Executive Credentials & Focus Card -->
+        <div class="lg:col-span-4">
+          <div class="bg-charcoal text-ivory rounded-2xl p-6 sm:p-7 border border-brass/30 shadow-executive relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-royalGreen/40 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none"></div>
+
+            <div class="flex items-center justify-between border-b border-ivory/10 pb-4 mb-5">
+              <span class="text-xs uppercase tracking-[0.16em] text-brassLight font-semibold">Governance &amp; Ops Brief</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-royalGreen text-emerald-200 border border-emerald-500/30">Remote Ready</span>
+            </div>
+
+            <div class="space-y-4 text-sm">
+              <div>
+                <span class="block text-[11px] uppercase tracking-wider text-ivory/55">Base Location</span>
+                <span class="font-medium text-ivory">Abuja, FCT, Nigeria (Open to Remote Worldwide)</span>
+              </div>
+              <div>
+                <span class="block text-[11px] uppercase tracking-wider text-ivory/55">Academic Specialization</span>
+                <span class="font-medium text-ivory">MIT — ICT Law &amp; Governance (In Progress)</span>
+                <span class="block text-xs text-ivory/70">PGD IT (2026) &bull; BA History &amp; Int'l Studies (2024)</span>
+              </div>
+              <div>
+                <span class="block text-[11px] uppercase tracking-wider text-ivory/55">Executive Certification</span>
+                <span class="font-medium text-brassLight">AI &amp; Digital Transformation in Government</span>
+                <span class="block text-xs text-ivory/70">UNESCO &amp; Saïd Business School, Univ. of Oxford (Sept 2026)</span>
+              </div>
+              <div>
+                <span class="block text-[11px] uppercase tracking-wider text-ivory/55">Recent AI Operations</span>
+                <span class="font-medium text-ivory">AI Data Specialist / Odin Writer — Mercor</span>
+                <span class="block text-xs text-ivory/70">LLM Response Evaluation, Quality Audits &amp; Safety Alignment</span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-ivory/10 flex items-center justify-between text-xs">
+              <a href="mailto:Kingsleyabba001@gmail.com" class="text-brassLight hover:underline font-medium">Kingsleyabba001@gmail.com</a>
+              <span class="text-ivory/60">+234 913 231 0385</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact Metrics Strip -->
+  <section class="bg-royalGreen text-ivory py-10 sm:py-12 border-y border-brass/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8">
+        <div class="border-l-2 border-brass pl-4">
+          <div class="font-editorial text-4xl sm:text-5xl font-bold text-brassLight">98%</div>
+          <div class="mt-1 text-xs sm:text-sm font-semibold text-ivory">Record-Keeping &amp; Order Accuracy</div>
+          <div class="text-[11px] text-ivory/70 mt-0.5">Tiems Diamond Concept</div>
+        </div>
+        <div class="border-l-2 border-brass pl-4">
+          <div class="font-editorial text-4xl sm:text-5xl font-bold text-brassLight">90%</div>
+          <div class="mt-1 text-xs sm:text-sm font-semibold text-ivory">Customer Satisfaction (CSAT)</div>
+          <div class="text-[11px] text-ivory/70 mt-0.5">5 Billion Sales Inc. (Remote UK)</div>
+        </div>
+        <div class="border-l-2 border-brass pl-4">
+          <div class="font-editorial text-4xl sm:text-5xl font-bold text-brassLight">30%</div>
+          <div class="mt-1 text-xs sm:text-sm font-semibold text-ivory">Reduction in Response Times &amp; Escalations</div>
+          <div class="text-[11px] text-ivory/70 mt-0.5">Workflow Redesign &amp; QA</div>
+        </div>
+        <div class="border-l-2 border-brass pl-4">
+          <div class="font-editorial text-4xl sm:text-5xl font-bold text-brassLight">25%</div>
+          <div class="mt-1 text-xs sm:text-sm font-semibold text-ivory">First-Contact Resolution Lift</div>
+          <div class="text-[11px] text-ivory/70 mt-0.5">Root-Cause Troubleshooting</div>
+        </div>
+        <div class="col-span-2 md:col-span-1 border-l-2 border-brass pl-4">
+          <div class="font-editorial text-4xl sm:text-5xl font-bold text-brassLight">100%</div>
+          <div class="mt-1 text-xs sm:text-sm font-semibold text-ivory">Operational Continuity</div>
+          <div class="text-[11px] text-ivory/70 mt-0.5">Facility &amp; Vendor Workflows</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Case Studies / Portfolio Pillars -->
+  <section id="case-studies" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs uppercase tracking-[0.18em] text-brass font-bold">Documented Execution</span>
+        <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-charcoal mt-1">Portfolio Pillars &amp; Case Studies</h2>
+        <p class="text-sm sm:text-base text-inkMuted mt-2 max-w-2xl">
+          Four core domains demonstrating hands-on rigor across AI evaluation workflows, technology governance studies, multi-team operations, and CRM process optimization.
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap gap-2 no-print" id="pillarFilters">
+        <button onclick="filterPillars('all')" data-filter="all" class="pillar-filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-royalGreen text-ivory transition-colors cursor-pointer">All Pillars (4)</button>
+        <button onclick="filterPillars('ai')" data-filter="ai" class="pillar-filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-parchment text-charcoal hover:bg-royalGreen/10 transition-colors cursor-pointer">AI &amp; Governance</button>
+        <button onclick="filterPillars('ops')" data-filter="ops" class="pillar-filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-parchment text-charcoal hover:bg-royalGreen/10 transition-colors cursor-pointer">Operations &amp; CX</button>
+      </div>
+    </div>
+
+    <!-- Pillar Cards Grid -->
+    <div class="grid md:grid-cols-2 gap-6 sm:gap-8" id="pillarsGrid">
+
+      <!-- Pillar 1: AI Data & Safety Operations -->
+      <article data-category="ai" class="pillar-card bg-white rounded-2xl p-6 sm:p-8 border border-charcoal/10 shadow-card flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-royalGreen/10 text-royalGreen">Pillar 01 &bull; AI Data &amp; Safety Operations</span>
+            <span class="text-xs font-semibold text-brass">Mercor (Remote)</span>
+          </div>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-charcoal leading-snug">
+            LLM Response Assessment &amp; Safety Alignment
+          </h3>
+          <p class="mt-3 text-sm text-inkMuted leading-relaxed">
+            Executed rigorous quality-control audits, transcript evaluations, and pairwise response comparisons via Odin Writer to support large language model training workflows under strict platform and safety guidelines.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-parchment text-xs font-medium text-charcoal">Pairwise Evaluation</span>
+            <span class="px-2.5 py-1 rounded-md bg-parchment text-xs font-medium text-charcoal">Safety Alignment</span>
+            <span class="px-2.5 py-1 rounded-md bg-parchment text-xs font-medium text-charcoal">Metadata Integrity</span>
+            <span class="px-2.5 py-1 rounded-md bg-parchment text-xs font-medium text-charcoal">Odin Writer</span>
+          </div>
+        </div>
+        <div class="mt-6 pt-5 border-t border-charcoal/10 flex items-center justify-between">
+          <span class="text-xs font-medium text-inkMuted">Oct 2026 – Dec 1, 2026</span>
+          <button onclick="openCaseModal(0)" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-royalGreen hover:text-brass transition-colors cursor-pointer">
+            <span>Inspect Case Dossier</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- Pillar 2: AI Governance & Policy -->
+      <article data-category="ai" class="pillar-card bg-white rounded-2xl p-6 sm:p-8 border border-charcoal/10 shadow-card flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brass/15 text-charcoal">Pillar 02 &bull; AI Governance &amp; Policy</span>
+            <span class="text-xs font-semibold text-brass">Oxford / UNESCO &amp; MIT</span>
+          </div>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-charcoal leading-snug">
+            ICT Law, Responsible AI &amp; Digital Transformation
+          </h3>
+          <p class="mt-3 text-sm text-inkMuted leading-relaxed">
+            Bridging practical AI evaluation workflows with formal graduate study in ICT Law and Governance alongside executive training from UNESCO &amp; Saïd Business School, University of Oxford.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-parchment text-xs font-medium text-charcoal">Responsible AI &amp; Ethics</span>
+            <span class="px-2.5 py-1 rounded-md bg-parchment text-xs font-medium text-charcoal">AI Risk Management</span>
+            <span class="px-2.5 py-1 rounded-md bg-parchment text-xs font-medium text-charcoal">Data Protection</span>
+            <span class="px-2.5 py-1 rounded-md bg-parchment text-xs font-medium text-charcoal">Regulatory Compliance</span>
+          </div>
+        </div>
+        <div class="mt-6 pt-5 border-t border-charcoal/10 flex items-center justify-between">
+          <span class="text-xs font-medium text-inkMuted">2026 – Present</span>
+          <button onclick="openCaseModal(1)" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-royalGreen hover:text-brass transition-colors cursor-pointer">
+            <span>Inspect Case Dossier</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- Pillar 3: Operations & Vendor Governance -->
+      <article data-category="ops" class="pillar-card bg-white rounded-2xl p-6 sm:p-8 border border-charcoal/10 shadow-card flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-royalGreen/10 text-royalGreen">Pillar 03 &bull; Operations &amp; Vendor Governance</span>
+            <span class="text-xs font-semibold text-brass">Whytescape Apartments</span>
+          </div>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-charcoal leading-snug">
+            Multi-Team Facility, Budget &amp; Compliance Operations
+          </h3>
+          <p class="mt-3 text-sm text-inkMuted leading-relaxed">
+            Directed daily facility operations, preventive maintenance programs, health and safety inspections, vendor procurement negotiations, and cross-functional teams to sustain 100% operational continuity.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-parchment text-xs font-medium text-charcoal">Budget &amp; Cost Control</span>
+            <span class="px-2.5 py-1 rounded-md bg-parchment text-xs font-medium text-charcoal">Vendor Procurement</span>
+            <span class="px-2.5 py-1 rounded-md bg-parchment text-xs font-medium text-charcoal">Health &amp; Safety Audits</span>
+            <span class="px-2.5 py-1 rounded-md bg-parchment text-xs font-medium text-charcoal">Asset Tracking</span>
+          </div>
+        </div>
+        <div class="mt-6 pt-5 border-t border-charcoal/10 flex items-center justify-between">
+          <span class="text-xs font-medium text-inkMuted">Dec 2024 – Jun 2026</span>
+          <button onclick="openCaseModal(2)" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-royalGreen hover:text-brass transition-colors cursor-pointer">
+            <span>Inspect Case Dossier</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- Pillar 4: CX & Workflow Optimization -->
+      <article data-category="ops" class="pillar-card bg-white rounded-2xl p-6 sm:p-8 border border-charcoal/10 shadow-card flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brass/15 text-charcoal">Pillar 04 &bull; CX &amp; Workflow Optimization</span>
+            <span class="text-xs font-semibold text-brass">Tiems &amp; 5 Billion Sales</span>
+          </div>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-charcoal leading-snug">
+            CRM Support &amp; Escalation Workflow Redesign
+          </h3>
+          <p class="mt-3 text-sm text-inkMuted leading-relaxed">
+            Re-engineered customer complaint workflows and delivered remote Salesforce/Zendesk support, cutting response times and escalations by 30%, lifting FCR by 25%, and maintaining 90%–98% quality benchmarks.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-parchment text-xs font-medium text-charcoal">Salesforce &amp; Zendesk</span>
+            <span class="px-2.5 py-1 rounded-md bg-parchment text-xs font-medium text-charcoal">-30% Escalations</span>
+            <span class="px-2.5 py-1 rounded-md bg-parchment text-xs font-medium text-charcoal">+25% FCR</span>
+            <span class="px-2.5 py-1 rounded-md bg-parchment text-xs font-medium text-charcoal">98% Record Accuracy</span>
+          </div>
+        </div>
+        <div class="mt-6 pt-5 border-t border-charcoal/10 flex items-center justify-between">
+          <span class="text-xs font-medium text-inkMuted">Feb 2022 – Sep 2024</span>
+          <button onclick="openCaseModal(3)" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-royalGreen hover:text-brass transition-colors cursor-pointer">
+            <span>Inspect Case Dossier</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Interactive Career Timeline -->
+  <section id="experience" class="bg-parchment/70 py-16 sm:py-24 border-y border-charcoal/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs uppercase tracking-[0.18em] text-brass font-bold">Chronological Record</span>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-charcoal mt-1">Professional Experience</h2>
+          <p class="text-sm sm:text-base text-inkMuted mt-2 max-w-2xl">
+            Filter career milestones by track to explore remote AI data evaluation alongside multi-year operations and customer experience leadership.
+          </p>
+        </div>
+
+        <!-- Timeline Filter Controls -->
+        <div class="flex flex-wrap gap-2 no-print" id="timelineFilters">
+          <button onclick="filterTimeline('all')" data-tfilter="all" class="timeline-filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-charcoal text-ivory transition-colors cursor-pointer">All Roles (6)</button>
+          <button onclick="filterTimeline('ai')" data-tfilter="ai" class="timeline-filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-white border border-charcoal/15 text-charcoal hover:border-royalGreen transition-colors cursor-pointer">AI &amp; Governance</button>
+          <button onclick="filterTimeline('ops')" data-tfilter="ops" class="timeline-filter-btn px-4 py-2 rounded-lg text-xs font-semibold bg-white border border-charcoal/15 text-charcoal hover:border-royalGreen transition-colors cursor-pointer">Operations &amp; CX</button>
+        </div>
+      </div>
+
+      <!-- Vertical Timeline Container -->
+      <div class="relative border-l-2 border-brass/50 ml-3 sm:ml-6 space-y-8" id="timelineContainer">
+
+        <!-- Role 1: Mercor -->
+        <div data-track="ai" class="timeline-item relative pl-7 sm:pl-10">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-royalGreen border-2 border-ivory shadow"></span>
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-charcoal/10 shadow-card">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-royalGreen/10 text-royalGreen mb-2">AI &amp; Governance Track</span>
+                <h3 class="text-lg sm:text-xl font-bold text-charcoal">AI Data Specialist / Odin Writer</h3>
+                <p class="text-sm font-semibold text-royalGreen">Mercor <span class="text-inkMuted font-normal">&bull; Remote</span></p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-parchment text-xs font-semibold text-charcoal border border-brass/30">October 2026 – December 1, 2026</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-sm text-inkMuted list-disc pl-5">
+              <li>Performed AI data cleaning, transcript evaluations, prompt-related assessments, and quality-control audits supporting large language model training workflows.</li>
+              <li>Reviewed and compared AI-generated responses against evaluation criteria, including pairwise response assessments.</li>
+              <li>Applied platform requirements relating to narration-to-typing ratios, automated quality flags, and metadata accuracy.</li>
+              <li>Reviewed outputs for alignment with applicable safety guidelines and maintained data quality across remote evaluation tasks.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Role 2: My Smart Global -->
+        <div data-track="ops" class="timeline-item relative pl-7 sm:pl-10">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brass border-2 border-ivory shadow"></span>
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-charcoal/10 shadow-card">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-parchment text-inkMuted mb-2">Operations &amp; CX Track</span>
+                <h3 class="text-lg sm:text-xl font-bold text-charcoal">Telemarketer</h3>
+                <p class="text-sm font-semibold text-royalGreen">My Smart Global <span class="text-inkMuted font-normal">&bull; Abuja, Nigeria</span></p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-parchment text-xs font-semibold text-charcoal border border-charcoal/10">June 2026 – September 2026</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-sm text-inkMuted list-disc pl-5">
+              <li>Contacted prospective and existing customers through outbound calls to present services and respond to enquiries.</li>
+              <li>Maintained organised records of customer interactions and lead information.</li>
+              <li>Worked with sales and marketing teams to support customer acquisition and conversion objectives.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Role 3: Operations Manager - Whytescape -->
+        <div data-track="ops" class="timeline-item relative pl-7 sm:pl-10">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brass border-2 border-ivory shadow"></span>
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-charcoal/10 shadow-card">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-parchment text-inkMuted mb-2">Operations &amp; CX Track</span>
+                <h3 class="text-lg sm:text-xl font-bold text-charcoal">Operations Manager</h3>
+                <p class="text-sm font-semibold text-royalGreen">Whytescape Serviced Apartments <span class="text-inkMuted font-normal">&bull; Abuja, Nigeria</span></p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-parchment text-xs font-semibold text-charcoal border border-charcoal/10">April 2025 – June 2026</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-sm text-inkMuted list-disc pl-5">
+              <li>Coordinated daily facility operations, maintenance schedules, and third-party contractors to support uninterrupted guest services.</li>
+              <li>Managed facility budgets, project timelines, and cost reports to support expenditure control and management decisions.</li>
+              <li>Implemented preventive maintenance schedules, health and safety inspections, and emergency preparedness procedures.</li>
+              <li>Negotiated vendor and contractor arrangements and coordinated procurement of maintenance supplies and equipment.</li>
+              <li>Maintained records of repairs, utility consumption, and asset performance.</li>
+              <li>Coordinated housekeeping, security, front desk, and food and beverage teams to support service efficiency.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Role 4: Facility Supervisor - Whytescape -->
+        <div data-track="ops" class="timeline-item relative pl-7 sm:pl-10">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brass border-2 border-ivory shadow"></span>
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-charcoal/10 shadow-card">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-parchment text-inkMuted mb-2">Operations &amp; CX Track</span>
+                <h3 class="text-lg sm:text-xl font-bold text-charcoal">Facility Supervisor</h3>
+                <p class="text-sm font-semibold text-royalGreen">Whytescape Serviced Apartments <span class="text-inkMuted font-normal">&bull; Abuja, Nigeria</span></p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-parchment text-xs font-semibold text-charcoal border border-charcoal/10">December 2024 – April 2025</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-sm text-inkMuted list-disc pl-5">
+              <li>Supervised maintenance personnel and assigned daily workloads across guest rooms and common facilities.</li>
+              <li>Conducted routine inspections to identify safety hazards, compliance concerns, and maintenance needs.</li>
+              <li>Monitored tools, equipment, and supplies to support efficient repair work.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Role 5: Tiems Diamond Concept -->
+        <div data-track="ops" class="timeline-item relative pl-7 sm:pl-10">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brass border-2 border-ivory shadow"></span>
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-charcoal/10 shadow-card">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-parchment text-inkMuted mb-2">Operations &amp; CX Track</span>
+                <h3 class="text-lg sm:text-xl font-bold text-charcoal">Customer Complaint Manager &amp; Creative Intern</h3>
+                <p class="text-sm font-semibold text-royalGreen">Tiems Diamond Concept <span class="text-inkMuted font-normal">&bull; Abuja, Nigeria</span></p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-parchment text-xs font-semibold text-charcoal border border-charcoal/10">June 2023 – September 2024</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-sm text-inkMuted list-disc pl-5">
+              <li>Resolved customer enquiries and complaints, achieving a reported 98% record-keeping and order-processing accuracy rate.</li>
+              <li>Redesigned complaint-handling workflows, reducing average response times by a reported 30%.</li>
+              <li>Implemented customer feedback processes associated with a reported 30% reduction in escalated issues and 20% increase in customer satisfaction scores.</li>
+              <li>Worked with internal teams to improve product features and service delivery using recurring customer feedback.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Role 6: 5 Billion Sales Inc. -->
+        <div data-track="ops" class="timeline-item relative pl-7 sm:pl-10">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brass border-2 border-ivory shadow"></span>
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-charcoal/10 shadow-card">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-parchment text-inkMuted mb-2">Operations &amp; CX Track</span>
+                <h3 class="text-lg sm:text-xl font-bold text-charcoal">Customer Service Representative (Part-Time, Remote)</h3>
+                <p class="text-sm font-semibold text-royalGreen">5 Billion Sales Inc. <span class="text-inkMuted font-normal">&bull; United Kingdom</span></p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-parchment text-xs font-semibold text-charcoal border border-charcoal/10">February 2022 – May 2023</span>
+            </div>
+            <ul class="mt-4 space-y-2 text-sm text-inkMuted list-disc pl-5">
+              <li>Provided remote customer support through Salesforce and Zendesk, maintaining a reported 90% customer satisfaction score.</li>
+              <li>Improved first-contact resolution by a reported 25% through structured troubleshooting and root-cause analysis.</li>
+              <li>Reduced average ticket response times by a reported 30% while maintaining service quality.</li>
+              <li>Processed orders, quotations, and returns, contributing to a reported 20% reduction in processing errors.</li>
+              <li>Used customer feedback to support service improvements and repeat business.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills & Competencies Matrix -->
+  <section id="competencies" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-8">
+    <div class="mb-12">
+      <span class="text-xs uppercase tracking-[0.18em] text-brass font-bold">Core Capabilities</span>
+      <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-charcoal mt-1">Skills &amp; Competencies Matrix</h2>
+      <p class="text-sm sm:text-base text-inkMuted mt-2 max-w-2xl">
+        Structured across AI evaluation workflows, responsible AI governance, enterprise operations, and digital platforms.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+      <!-- Category 1 -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-charcoal/10 shadow-card">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-royalGreen text-brassLight flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="font-editorial text-2xl font-bold text-charcoal">AI &amp; Data Operations</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3.5 py-2 rounded-lg bg-parchment text-xs sm:text-sm font-medium text-charcoal border border-charcoal/10">AI Data Evaluation &amp; Quality Control</span>
+          <span class="px-3.5 py-2 rounded-lg bg-parchment text-xs sm:text-sm font-medium text-charcoal border border-charcoal/10">LLM Response Assessment &amp; Pairwise Evaluation</span>
+          <span class="px-3.5 py-2 rounded-lg bg-parchment text-xs sm:text-sm font-medium text-charcoal border border-charcoal/10">Transcript Evaluation &amp; Data Cleaning</span>
+          <span class="px-3.5 py-2 rounded-lg bg-parchment text-xs sm:text-sm font-medium text-charcoal border border-charcoal/10">Prompt-Related Assessment Workflows</span>
+          <span class="px-3.5 py-2 rounded-lg bg-parchment text-xs sm:text-sm font-medium text-charcoal border border-charcoal/10">Metadata Accuracy &amp; Data Integrity</span>
+          <span class="px-3.5 py-2 rounded-lg bg-parchment text-xs sm:text-sm font-medium text-charcoal border border-charcoal/10">Review Against Applicable AI Safety Guidelines</span>
+        </div>
+      </div>
+
+      <!-- Category 2 -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-charcoal/10 shadow-card">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-charcoal text-brassLight flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <h3 class="font-editorial text-2xl font-bold text-charcoal">Responsible AI &amp; Governance Focus</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3.5 py-2 rounded-lg bg-royalGreen/10 text-xs sm:text-sm font-medium text-royalGreen border border-royalGreen/20">Responsible AI &amp; AI Ethics</span>
+          <span class="px-3.5 py-2 rounded-lg bg-royalGreen/10 text-xs sm:text-sm font-medium text-royalGreen border border-royalGreen/20">AI Governance &amp; Risk Management</span>
+          <span class="px-3.5 py-2 rounded-lg bg-royalGreen/10 text-xs sm:text-sm font-medium text-royalGreen border border-royalGreen/20">Data Protection &amp; Privacy</span>
+          <span class="px-3.5 py-2 rounded-lg bg-royalGreen/10 text-xs sm:text-sm font-medium text-royalGreen border border-royalGreen/20">AI Policy &amp; Regulatory Compliance</span>
+          <span class="px-3.5 py-2 rounded-lg bg-royalGreen/10 text-xs sm:text-sm font-medium text-royalGreen border border-royalGreen/20">ICT Law &amp; Digital Transformation</span>
+        </div>
+      </div>
+
+      <!-- Category 3 -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-charcoal/10 shadow-card">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-brass/20 text-charcoal flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          </div>
+          <h3 class="font-editorial text-2xl font-bold text-charcoal">Business &amp; Technology Operations</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3.5 py-2 rounded-lg bg-parchment text-xs sm:text-sm font-medium text-charcoal border border-charcoal/10">Operational Coordination</span>
+          <span class="px-3.5 py-2 rounded-lg bg-parchment text-xs sm:text-sm font-medium text-charcoal border border-charcoal/10">Process Improvement</span>
+          <span class="px-3.5 py-2 rounded-lg bg-parchment text-xs sm:text-sm font-medium text-charcoal border border-charcoal/10">Records &amp; Documentation Management</span>
+          <span class="px-3.5 py-2 rounded-lg bg-parchment text-xs sm:text-sm font-medium text-charcoal border border-charcoal/10">Customer Experience &amp; Complaint Resolution</span>
+          <span class="px-3.5 py-2 rounded-lg bg-parchment text-xs sm:text-sm font-medium text-charcoal border border-charcoal/10">Vendor &amp; Contractor Coordination</span>
+          <span class="px-3.5 py-2 rounded-lg bg-parchment text-xs sm:text-sm font-medium text-charcoal border border-charcoal/10">Cross-Functional Collaboration</span>
+        </div>
+      </div>
+
+      <!-- Category 4 -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-charcoal/10 shadow-card">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-xl bg-royalGreen/15 text-royalGreen flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3 class="font-editorial text-2xl font-bold text-charcoal">Digital Tools &amp; Languages</h3>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-inkMuted mb-2">Platforms &amp; Software</span>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-1.5 rounded-lg bg-charcoal text-ivory text-xs sm:text-sm font-medium">Salesforce</span>
+              <span class="px-3.5 py-1.5 rounded-lg bg-charcoal text-ivory text-xs sm:text-sm font-medium">Zendesk</span>
+              <span class="px-3.5 py-1.5 rounded-lg bg-charcoal text-ivory text-xs sm:text-sm font-medium">Odin Writer</span>
+              <span class="px-3.5 py-1.5 rounded-lg bg-parchment text-charcoal text-xs sm:text-sm font-medium border border-charcoal/10">Microsoft Office Suite</span>
+              <span class="px-3.5 py-1.5 rounded-lg bg-parchment text-charcoal text-xs sm:text-sm font-medium border border-charcoal/10">Google Workspace</span>
+            </div>
+          </div>
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-inkMuted mb-2">Languages</span>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-1.5 rounded-lg bg-brass/15 text-charcoal text-xs sm:text-sm font-semibold border border-brass/30">English (Fluent)</span>
+              <span class="px-3.5 py-1.5 rounded-lg bg-brass/15 text-charcoal text-xs sm:text-sm font-semibold border border-brass/30">Nigerian Pidgin (Fluent)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & Executive Certification Section -->
+  <section id="education" class="bg-charcoal text-ivory py-16 sm:py-24 border-t border-brass/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="mb-12">
+        <span class="text-xs uppercase tracking-[0.18em] text-brassLight font-bold">Academic &amp; Executive Credentials</span>
+        <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-ivory mt-1">Education &amp; Certification</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Credential 1: MIT -->
+        <div class="bg-slateDeep rounded-2xl p-6 sm:p-7 border border-brass/35 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-royalGreen text-emerald-200 border border-emerald-500/30">In Progress</span>
+              <span class="text-xs font-semibold text-brassLight">Graduate Degree</span>
+            </div>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-ivory">Master of Information Technology (MIT) – ICT Law and Governance</h3>
+            <p class="text-sm text-ivory/75 mt-2 font-medium">Iconic Open University</p>
+          </div>
+          <p class="mt-4 pt-4 border-t border-ivory/10 text-xs text-ivory/65 leading-relaxed">
+            Specialising in regulatory frameworks governing information systems, digital policy, data protection, and emerging AI technologies.
+          </p>
+        </div>
+
+        <!-- Credential 2: Oxford / UNESCO -->
+        <div class="bg-slateDeep rounded-2xl p-6 sm:p-7 border border-brass/50 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-28 h-28 bg-brass/10 rounded-full blur-xl pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brass/20 text-brassLight border border-brass/40">September 2026</span>
+              <span class="text-xs font-semibold text-brassLight">Executive Certification</span>
+            </div>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-ivory">Certificate in AI and Digital Transformation in Government</h3>
+            <p class="text-sm text-brassLight mt-2 font-medium">UNESCO &amp; Saïd Business School, University of Oxford</p>
+          </div>
+          <p class="mt-4 pt-4 border-t border-ivory/10 text-xs text-ivory/65 leading-relaxed">
+            Focused on public-sector digital governance, responsible AI adoption, institutional risk management, and policy compliance.
+          </p>
+        </div>
+
+        <!-- Credential 3: PGD IT -->
+        <div class="bg-slateDeep/80 rounded-2xl p-6 sm:p-7 border border-ivory/15 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-ivory/10 text-ivory">Graduated 2026</span>
+              <span class="text-xs font-semibold text-ivory/60">Postgraduate Diploma</span>
+            </div>
+            <h3 class="font-editorial text-2xl font-bold text-ivory">Postgraduate Diploma in Information Technology (PGD IT)</h3>
+            <p class="text-sm text-ivory/75 mt-2 font-medium">Iconic Open University</p>
+          </div>
+        </div>
+
+        <!-- Credential 4: BA -->
+        <div class="bg-slateDeep/80 rounded-2xl p-6 sm:p-7 border border-ivory/15 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-ivory/10 text-ivory">Graduated 2024</span>
+              <span class="text-xs font-semibold text-ivory/60">Bachelor's Degree</span>
+            </div>
+            <h3 class="font-editorial text-2xl font-bold text-ivory">Bachelor of Arts (BA) – History and International Studies</h3>
+            <p class="text-sm text-ivory/75 mt-2 font-medium">University of Uyo</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Executive Inquiry Section -->
+  <section id="contact" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-8">
+    <div class="bg-parchment rounded-3xl p-8 sm:p-12 border border-brass/35 shadow-executive">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <span class="text-xs uppercase tracking-[0.18em] text-brass font-bold">Direct Engagement</span>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-charcoal mt-1">Initiate a Conversation</h2>
+          <p class="text-sm sm:text-base text-inkMuted mt-3 max-w-xl leading-relaxed">
+            Available for remote roles in <strong class="text-charcoal font-semibold">AI Data Operations, LLM Quality &amp; Safety Evaluation, Responsible AI Governance, and Operations Management</strong>.
+          </p>
+
+          <div class="mt-7 grid sm:grid-cols-2 gap-4">
+            <div class="bg-white rounded-xl p-4 border border-charcoal/10">
+              <span class="block text-[11px] uppercase tracking-wider text-inkMuted font-semibold">Direct Email</span>
+              <div class="mt-1 flex items-center justify-between gap-2">
+                <a href="mailto:Kingsleyabba001@gmail.com" class="text-sm font-bold text-royalGreen hover:underline truncate">Kingsleyabba001@gmail.com</a>
+                <button onclick="copyEmail()" class="px-2.5 py-1 rounded bg-parchment text-xs font-semibold text-charcoal hover:bg-brass/20 transition-colors cursor-pointer shrink-0">Copy</button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-4 border border-charcoal/10">
+              <span class="block text-[11px] uppercase tracking-wider text-inkMuted font-semibold">Phone / WhatsApp</span>
+              <div class="mt-1 flex items-center justify-between gap-2">
+                <a href="tel:+2349132310385" class="text-sm font-bold text-charcoal hover:text-royalGreen">+234 913 231 0385</a>
+                <span class="text-xs text-inkMuted">Abuja, FCT</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Inquiry Composer (Opens pre-filled mailto without backend dependencies) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-7 border border-charcoal/10 shadow-card no-print">
+          <h3 class="font-editorial text-2xl font-bold text-charcoal mb-4">Quick Opportunity Note</h3>
+          <form onsubmit="sendQuickMail(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal mb-1">Your Name / Organization</label>
+              <input type="text" id="senderName" required placeholder="e.g. Jane Doe, AI Safety Lead" class="w-full px-3.5 py-2.5 rounded-lg border border-charcoal/15 text-sm focus:outline-none focus:border-royalGreen" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal mb-1">Role / Inquiry Focus</label>
+              <select id="inquiryTopic" class="w-full px-3.5 py-2.5 rounded-lg border border-charcoal/15 text-sm bg-white focus:outline-none focus:border-royalGreen">
+                <option value="AI Data Operations & LLM Evaluation">AI Data Operations &amp; LLM Evaluation</option>
+                <option value="Responsible AI & Governance">Responsible AI &amp; Technology Governance</option>
+                <option value="Operations & Customer Experience Management">Operations &amp; Customer Experience Management</option>
+                <option value="General Executive Inquiry">General Executive Inquiry</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal mb-1">Brief Message</label>
+              <textarea id="senderMessage" rows="3" required placeholder="Share role details or scheduling availability..." class="w-full px-3.5 py-2.5 rounded-lg border border-charcoal/15 text-sm focus:outline-none focus:border-royalGreen"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-royalGreen text-ivory text-sm font-semibold hover:bg-royalGreenLight transition-colors cursor-pointer">
+              Compose Email to Kingsley
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-charcoal text-ivory/70 py-8 px-4 sm:px-8 border-t border-brass/25 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="font-editorial text-base font-bold text-ivory tracking-wide">KINGSLEY ABBA</span>
+        <span class="mx-2 text-brass">&bull;</span>
+        <span>AI Data Operations | Responsible AI | Technology Governance</span>
+      </div>
+      <div>
+        Abuja, FCT, Nigeria &bull; Kingsleyabba001@gmail.com
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Dossier Modal -->
+  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/75 backdrop-blur-sm p-4 no-print" onclick="closeCaseModal(event)">
+    <div class="bg-ivory rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-brass/40 shadow-2xl p-6 sm:p-8 relative" onclick="event.stopPropagation()">
+      <button onclick="closeCaseModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-parchment text-charcoal hover:bg-royalGreen hover:text-ivory flex items-center justify-center transition-colors cursor-pointer" aria-label="Close modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <span id="modalTag" class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-royalGreen/10 text-royalGreen mb-3"></span>
+      <h3 id="modalTitle" class="font-editorial text-3xl sm:text-4xl font-bold text-charcoal leading-tight"></h3>
+      <p id="modalSubtitle" class="text-sm font-semibold text-brass mt-1"></p>
+
+      <div class="gold-hairline my-5"></div>
+
+      <div class="space-y-5 text-sm text-inkMuted leading-relaxed">
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">Operational Context &amp; Scope</h4>
+          <p id="modalContext"></p>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-charcoal mb-2">Key Execution &amp; Governance Controls</h4>
+          <ul id="modalBullets" class="space-y-2 list-disc pl-5 text-charcoal"></ul>
+        </div>
+        <div class="bg-parchment rounded-xl p-4 border border-brass/30">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-royalGreen mb-1">Verified Outcomes &amp; Standards</h4>
+          <p id="modalOutcome" class="text-charcoal font-medium"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification for Clipboard Feedback -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-charcoal text-ivory text-xs font-semibold border border-brass/50 shadow-xl">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastMsg">Email copied to clipboard</span>
+  </div>
+
+  <script>
+    // Case Study Dossier Data (Strictly derived from Kingsley Abba's verified CV)
+    const caseDossiers = [
+      {
+        tag: "Pillar 01 • AI Data & Safety Operations",
+        title: "LLM Response Assessment & Safety Alignment",
+        subtitle: "AI Data Specialist / Odin Writer — Mercor (Remote) | Oct 2026 – Dec 1, 2026",
+        context: "Supported large language model (LLM) training and evaluation pipelines in a high-precision remote environment requiring strict adherence to platform quality telemetry, rubric standards, and AI safety policies.",
+        bullets: [
+          "Executed AI data cleaning, transcript evaluations, prompt-related assessments, and quality-control audits across LLM training workflows.",
+          "Reviewed and compared AI-generated responses against structured evaluation criteria, performing pairwise response assessments to identify reasoning, accuracy, and helpfulness distinctions.",
+          "Enforced strict platform constraints covering narration-to-typing ratios, automated quality flags, and end-to-end metadata accuracy.",
+          "Audited model outputs for alignment with applicable AI safety guidelines while maintaining high data integrity across remote evaluation tasks."
+        ],
+        outcome: "Maintained consistent compliance with automated quality flags, metadata standards, and safety evaluation rubrics across high-volume LLM evaluation tasks."
+      },
+      {
+        tag: "Pillar 02 • AI Governance & Policy",
+        title: "ICT Law, Responsible AI & Digital Transformation",
+        subtitle: "Iconic Open University (MIT) & UNESCO / Saïd Business School, University of Oxford",
+        context: "Combining operational experience in AI data evaluation with formal postgraduate specialization in ICT Law and Governance and executive education in public-sector AI transformation.",
+        bullets: [
+          "Pursuing Master of Information Technology (MIT) specialising in ICT Law and Governance at Iconic Open University, following completion of a Postgraduate Diploma in Information Technology (Graduated 2026).",
+          "Earned the Certificate in AI and Digital Transformation in Government from UNESCO & Saïd Business School, University of Oxford (September 2026).",
+          "Focused professional development on responsible AI and AI ethics, AI governance and risk management, data protection and privacy, and AI policy and regulatory compliance.",
+          "Translates regulatory and ethical principles directly into practical data-quality auditing and safety-guideline enforcement."
+        ],
+        outcome: "Positioned at the intersection of hands-on AI evaluation operations and formal legal, ethical, and regulatory governance."
+      },
+      {
+        tag: "Pillar 03 • Operations & Vendor Governance",
+        title: "Multi-Team Facility, Budget & Compliance Operations",
+        subtitle: "Operations Manager & Facility Supervisor — Whytescape Serviced Apartments | Dec 2024 – Jun 2026",
+        context: "Progressed from Facility Supervisor to Operations Manager in Abuja, Nigeria, overseeing physical infrastructure, capital supplies, third-party contractors, and multidisciplinary hospitality teams.",
+        bullets: [
+          "Directed daily facility operations, preventive maintenance schedules, and third-party contractor workflows across all apartment units and common facilities.",
+          "Managed facility budgets, project timelines, and detailed cost reports to guide leadership expenditure control.",
+          "Implemented routine health and safety inspections, hazard identification protocols, and emergency preparedness procedures.",
+          "Negotiated vendor and contractor agreements while coordinating procurement and tracking repairs, utility consumption, and asset performance.",
+          "Aligned housekeeping, security, front desk, and food & beverage teams to elevate operational efficiency."
+        ],
+        outcome: "Sustained 100% operational continuity and uninterrupted guest service delivery through disciplined preventive maintenance and vendor governance."
+      },
+      {
+        tag: "Pillar 04 • CX & Workflow Optimization",
+        title: "CRM Support & Escalation Workflow Redesign",
+        subtitle: "Tiems Diamond Concept (2023–2024) & 5 Billion Sales Inc., UK (Remote, 2022–2023)",
+        context: "Delivered structured customer experience, complaint resolution, and order processing across both local creative operations and remote UK-based enterprise CRM environments.",
+        bullets: [
+          "Redesigned complaint-handling workflows at Tiems Diamond Concept, cutting average response times by a reported 30%.",
+          "Implemented structured customer feedback loops associated with a reported 30% reduction in escalated issues and a 20% increase in customer satisfaction scores.",
+          "Achieved a reported 98% record-keeping and order-processing accuracy rate while partnering with internal teams to refine service delivery.",
+          "Delivered remote customer support via Salesforce and Zendesk at 5 Billion Sales Inc. (UK), maintaining a reported 90% CSAT score.",
+          "Boosted first-contact resolution (FCR) by a reported 25%, lowered ticket response times by 30%, and reduced order/quotation/return processing errors by 20%."
+        ],
+        outcome: "98% record accuracy, 90% remote CSAT, 30% faster response times, and 25% improvement in First-Contact Resolution."
+      }
+    ];
+
+    function openCaseModal(index) {
+      const item = caseDossiers[index];
+      if (!item) return;
+      document.getElementById('modalTag').textContent = item.tag;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalSubtitle').textContent = item.subtitle;
+      document.getElementById('modalContext').textContent = item.context;
+      document.getElementById('modalOutcome').textContent = item.outcome;
+
+      const list = document.getElementById('modalBullets');
+      list.innerHTML = '';
+      item.bullets.forEach(b => {
+        const li = document.createElement('li');
+        li.textContent = b;
+        list.appendChild(li);
+      });
+
+      const modal = document.getElementById('caseModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      const modal = document.getElementById('caseModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Filter Portfolio Pillars
+    function filterPillars(category) {
+      document.querySelectorAll('.pillar-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.remove('bg-parchment', 'text-charcoal');
+          btn.classList.add('bg-royalGreen', 'text-ivory');
+        } else {
+          btn.classList.remove('bg-royalGreen', 'text-ivory');
+          btn.classList.add('bg-parchment', 'text-charcoal');
+        }
+      });
+
+      document.querySelectorAll('#pillarsGrid article').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Filter Career Timeline
+    function filterTimeline(track) {
+      document.querySelectorAll('.timeline-filter-btn').forEach(btn => {
+        if (btn.dataset.tfilter === track) {
+          btn.classList.remove('bg-white', 'border', 'border-charcoal/15', 'text-charcoal');
+          btn.classList.add('bg-charcoal', 'text-ivory');
+        } else {
+          btn.classList.remove('bg-charcoal', 'text-ivory');
+          btn.classList.add('bg-white', 'border', 'border-charcoal/15', 'text-charcoal');
+        }
+      });
+
+      document.querySelectorAll('.timeline-item').forEach(item => {
+        if (track === 'all' || item.dataset.track === track) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // Copy Email Utility (Iframe-safe fallback included)
+    function copyEmail() {
+      const email = 'Kingsleyabba001@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied Kingsleyabba001@gmail.com to clipboard');
+      } catch (err) {
+        showToast('Email: Kingsleyabba001@gmail.com');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    // Quick Mailto Composer
+    function sendQuickMail(e) {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const topic = document.getElementById('inquiryTopic').value;
+      const message = document.getElementById('senderMessage').value.trim();
+      const subject = encodeURIComponent(`[Portfolio Inquiry] ${topic} — ${name}`);
+      const body = encodeURIComponent(`Hello Kingsley,\n\n${message}\n\nBest regards,\n${name}`);
+      window.location.href = `mailto:Kingsleyabba001@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeCaseModal();
+    });
+  </script>
+</body>
+</html>
